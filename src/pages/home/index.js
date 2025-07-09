@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from "react";
+import React from "react";
 
 import "./index.css";
 
@@ -12,6 +12,8 @@ import ContactSection from "../../components/contact";
 import ClientSection from "../../components/client";
 import Footer from "../../components/footer";
 
+import Wallet from "../../components/Wallet";
+
 function Home() {
 	return (
 		<div>
@@ -19,6 +21,12 @@ function Home() {
 				<Header />
 				<Banner />
 			</div>
+
+			{/* 🟢 Show wallet here */}
+			<div style={{ padding: "40px 20px", backgroundColor: "#f9f9f9" }}>
+				<Wallet />
+			</div>
+
 			<ServicesSection />
 			<BlogSection />
 			<FeaturesSection />
@@ -29,6 +37,5 @@ function Home() {
 		</div>
 	);
 }
-
 
 export default Home;
