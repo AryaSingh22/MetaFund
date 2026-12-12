@@ -1,70 +1,29 @@
-# Getting Started with Create React App
+# MetaFund
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+MetaFund is a React site with pages for services, features, the team, blog posts and contact information. A separate Node server provides a health check and Socket.IO messaging.
 
-## Available Scripts
+## Preview the site
 
-In the project directory, you can run:
+Install Node.js and npm, then run the following commands from a terminal.
 
-### `npm start`
+```sh
+git clone https://github.com/AryaSingh22/MetaFund.git
+cd MetaFund
+npm install
+npm run start-front
+```
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Open [the home page](http://localhost:3000) and visit [Features](http://localhost:3000/features) or [Contact](http://localhost:3000/contact). The routes are defined in [src/App.js](src/App.js).
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Local server
 
-### `npm test`
+Run `npm run start-server` in another terminal. Once it starts, open [the health check](http://localhost:3003/ping) and look for `Ping Successful`. To launch both processes together, use `npm start` instead of the separate commands.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+[server/index.js](server/index.js) imports Express, CORS and dotenv. The root manifest does not declare those packages directly. If they are missing, install them locally with `npm install --no-save express cors dotenv`.
 
-### `npm run build`
+The server keeps connected users in memory. The MongoDB connection and the authentication and message HTTP routes are commented out. The health check only confirms that the HTTP server responds.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Frontend checks
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- `npm test` starts the interactive React test runner.
+- `npm run build` writes the production frontend to `build/`. The Node server runs separately.
